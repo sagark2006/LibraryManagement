@@ -1,0 +1,100 @@
+<% layout("/layouts/boilerplate") -%>
+
+<div class="container mt-5">
+
+  <div class="card shadow-lg border-0">
+    <div class="card-body">
+
+      <h2 class="card-title fw-bold mb-4 text-primary">
+        <%= listing.title %>
+      </h2>
+
+      <p class="text-muted"><%= listing.description %></p>
+
+      <hr>
+
+      <div class="row">
+        <div class="col-md-6 mb-2">
+          <strong>Author:</strong> <%= listing.Author %>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong>Category:</strong> <%= listing.Category %>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong>Availability:</strong> <%= listing.Availability %>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong>Shelf:</strong> <%= listing.Shelf %>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong>Copies:</strong> <%= listing.Copies %>
+        </div>
+      </div>
+
+      <% if (currentUser && currentUser.role === "student") { %>
+        <div class="mt-4 d-flex gap-2 align-items-center flex-wrap">
+          <% if (activeIssue) { %>
+            <button class="btn btn-secondary" disabled>Already Issued</button>
+          <% } else if (existingRequest) { %>
+            <button class="btn btn-warning" disabled>Request Pending</button>
+          <% } else if (listing.Copies > 0) { %>
+            <form method="POST" action="/listings/<%= listing._id %>/request">
+              <button class="btn btn-primary">📌 Request Book</button>
+            </form>
+          <% } else { %>
+            <button class="btn btn-outline-danger" disabled>Not Available</button>
+          <% } %>
+
+          <% if (listing.pdfUrl) { %>
+            <a href="/books/<%= listing._id %>/read" class="btn btn-outline-dark">Read Book</a>
+          <% } %>
+        </div>
+      <% } %>
+
+      <% if (currentUser && currentUser.role === "admin") { %>
+        <!-- Buttons -->
+        <div class="mt-4 d-flex gap-3">
+          <a href="/listings/<%= listing._id %>/edit" class="btn btn-warning">
+            Edit
+          </a>
+
+          <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
+            <button class="btn btn-danger">Delete</button>
+          </form>
+        </div>
+      <% } %>
+
+      <hr class="my-4">
+      <h4 class="fw-bold mb-3">Reviews</h4>
+
+      <% if (currentUser && currentUser.role === "student") { %>
+        <form method="POST" action="/listings/<%= listing._id %>/reviews" class="mb-4">
+          <div class="mb-2">
+            <textarea class="form-control" name="comment" rows="3" placeholder="Write your review..." required></textarea>
+          </div>
+          <button class="btn btn-sm btn-primary">Submit Review</button>
+        </form>
+      <% } %>
+
+      <% if (!reviews || reviews.length === 0) { %>
+        <p class="text-muted">No reviews yet.</p>
+      <% } %>
+
+      <% (reviews || []).forEach(review => { %>
+        <div class="border rounded p-3 mb-2">
+          <p class="mb-1"><strong><%= review.user?.username || "Student" %>:</strong> <%= review.comment %></p>
+          <small class="text-muted me-3"><%= new Date(review.createdAt).toLocaleDateString() %></small>
+          <% if (currentUser && currentUser.role === "student") { %>
+            <form method="POST" action="/reviews/<%= review._id %>/like" class="d-inline">
+              <button class="btn btn-sm btn-outline-secondary">Like (<%= review.likes?.length || 0 %>)</button>
+            </form>
+          <% } else { %>
+            <span class="badge text-bg-light">Likes: <%= review.likes?.length || 0 %></span>
+          <% } %>
+        </div>
+      <% }) %>
+
+    </div>
+  </div>
+
+</div>

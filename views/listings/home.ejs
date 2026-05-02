@@ -1,0 +1,221 @@
+<% layout("/layouts/boilerplate") -%>
+
+<!-- 🔥 HERO SLIDER -->
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+
+  <div class="carousel-inner">
+
+    <div class="carousel-item active">
+      <div class="d-flex align-items-center justify-content-center text-white"
+           style="height: 90vh; background: linear-gradient(135deg, #667eea, #764ba2);">
+        <div class="text-center">
+          <h1 class="display-3 fw-bold">MMIT Library Management</h1>
+          <p class="lead">Discover, issue-ready, and manage books in one place.</p>
+          <% if (currentUser) { %>
+            <a href="/listings" class="btn btn-light btn-lg mt-3">Explore Books</a>
+          <% } else { %>
+            <a href="/login" class="btn btn-light btn-lg mt-3">Login to Explore</a>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <div class="d-flex align-items-center justify-content-center text-white"
+           style="height: 90vh; background: linear-gradient(135deg, #ff758c, #ff7eb3);">
+        <div class="text-center">
+          <h1 class="display-4 fw-bold">Add Books Easily</h1>
+          <p>Quickly maintain your library catalog.</p>
+          <% if (currentUser && currentUser.role === "admin") { %>
+            <a href="/listings/new" class="btn btn-dark btn-lg mt-3">Add Book</a>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <div class="d-flex align-items-center justify-content-center text-white"
+           style="height: 90vh; background: linear-gradient(135deg, #43e97b, #38f9d7);">
+        <div class="text-center">
+          <h1 class="display-4 fw-bold">Track Availability Instantly</h1>
+          <p>Keep books, shelves, and copies organized.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+
+</div>
+
+<div class="container mt-5">
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="card shadow border-0 h-100">
+        <div class="card-body">
+          <h4 class="fw-bold mb-3">📘 Book of the Day</h4>
+          <% if (bookOfTheDay) { %>
+            <h5><%= bookOfTheDay.title %></h5>
+            <p class="text-muted mb-2"><%= bookOfTheDay.Author %> | <%= bookOfTheDay.Category %></p>
+            <a href="/listings/<%= bookOfTheDay._id %>" class="btn btn-primary btn-sm">View Book</a>
+          <% } else { %>
+            <p class="text-muted mb-0">No issued books yet to determine Book of the Day.</p>
+          <% } %>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card shadow border-0 h-100">
+        <div class="card-body">
+          <h4 class="fw-bold mb-3">🏁 Department Competition</h4>
+          <% if (!departmentRanking || !departmentRanking.length) { %>
+            <p class="text-muted mb-0">No issuance data yet.</p>
+          <% } else { %>
+            <ol class="mb-0">
+              <% departmentRanking.forEach(dep => { %>
+                <li><strong><%= dep._id || "N/A" %></strong> - <%= dep.totalIssued %> books issued</li>
+              <% }) %>
+            </ol>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<% if (currentUser && currentUser.role === "student") { %>
+  <div class="container mt-5">
+    <div class="card shadow border-0">
+      <div class="card-body p-4">
+        <h3 class="fw-bold mb-3 text-primary">Student Reading Resources</h3>
+        <p class="text-muted mb-4">Use these educational resources for assignments and self-study.</p>
+        <div class="list-group">
+          <a class="list-group-item list-group-item-action" href="https://ndl.iitkgp.ac.in/" target="_blank" rel="noopener noreferrer">
+            National Digital Library of India
+          </a>
+          <a class="list-group-item list-group-item-action" href="https://www.swayam.gov.in/" target="_blank" rel="noopener noreferrer">
+            SWAYAM Online Courses
+          </a>
+          <a class="list-group-item list-group-item-action" href="https://nptel.ac.in/" target="_blank" rel="noopener noreferrer">
+            NPTEL Course Library
+          </a>
+          <a class="list-group-item list-group-item-action" href="https://openlibrary.org/" target="_blank" rel="noopener noreferrer">
+            Open Library
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+<% } %>
+
+
+<!-- 🚀 GLASSMORPHISM SECTION -->
+<div class="container mt-5">
+  <div class="p-5 text-center rounded shadow"
+       style="background: rgba(255,255,255,0.2); backdrop-filter: blur(10px);">
+    
+    <h2 class="fw-bold">Why Choose MMIT Library?</h2>
+    <p class="text-muted">A simple and powerful library management system</p>
+
+    <div class="row mt-4">
+
+      <div class="col-md-4">
+        <h5>⚡ Fast</h5>
+        <p>Quick book search and updates</p>
+      </div>
+
+      <div class="col-md-4">
+        <h5>🎯 Easy</h5>
+        <p>Easy issue and catalog management</p>
+      </div>
+
+      <div class="col-md-4">
+        <h5>🔒 Secure</h5>
+        <p>Role-based secure access</p>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+<!-- 🔥 STATS COUNTER (FAKE BUT COOL 😎) -->
+<div class="container mt-5 text-center">
+  <div class="row">
+
+    <div class="col-md-4">
+      <h1 class="fw-bold text-primary">100+</h1>
+      <p>Books Cataloged</p>
+    </div>
+
+    <div class="col-md-4">
+      <h1 class="fw-bold text-success">50+</h1>
+      <p>Registered Members</p>
+    </div>
+
+    <div class="col-md-4">
+      <h1 class="fw-bold text-danger">24/7</h1>
+      <p>Availability</p>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- 💎 FEATURE CARDS -->
+<div class="container mt-5">
+  <div class="row g-4">
+
+    <div class="col-md-4">
+      <div class="card shadow border-0 h-100">
+        <div class="card-body text-center">
+          <h5 class="card-title">Add Books</h5>
+          <p class="card-text">Store title, author, category, and shelf location</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow border-0 h-100">
+        <div class="card-body text-center">
+          <h5 class="card-title">Manage Availability</h5>
+          <p class="card-text">Update status and copies in a few clicks</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow border-0 h-100">
+        <div class="card-body text-center">
+          <h5 class="card-title">Maintain Catalog</h5>
+          <p class="card-text">Keep your library data clean and up to date</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- 🚀 FINAL CTA -->
+<div class="container mt-5 mb-5 text-center">
+  <div class="p-5 bg-dark text-white rounded shadow">
+    <h2 class="fw-bold">Start Now</h2>
+    <p>Add your first book entry in seconds</p>
+
+    <% if (currentUser && currentUser.role === "admin") { %>
+      <a href="/listings/new" class="btn btn-warning btn-lg mt-3">
+        Get Started
+      </a>
+    <% } %>
+  </div>
+</div>

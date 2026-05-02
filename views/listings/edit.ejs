@@ -1,0 +1,64 @@
+<% layout("/layouts/boilerplate") -%>
+
+<div class="container mt-5" style="max-width: 600px;">
+
+  <div class="card shadow border-0 p-4">
+
+    <h3 class="mb-4 text-center fw-bold">Edit Book</h3>
+
+    <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" enctype="multipart/form-data">
+
+      <div class="mb-3">
+        <label class="form-label">Book Title</label>
+        <input type="text" class="form-control" name="listing[title]" value="<%= listing.title %>" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" name="listing[description]" rows="3" required><%= listing.description %></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Author</label>
+        <input type="text" class="form-control" name="listing[Author]" value="<%= listing.Author %>" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Category</label>
+        <input type="text" class="form-control" name="listing[Category]" value="<%= listing.Category %>" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Availability</label>
+        <select class="form-select" name="listing[Availability]" required>
+          <option value="">Select Status</option>
+          <option value="Available" <%= listing.Availability === "Available" ? "selected" : "" %>>Available</option>
+          <option value="Limited" <%= listing.Availability === "Limited" ? "selected" : "" %>>Limited</option>
+          <option value="Issued" <%= listing.Availability === "Issued" ? "selected" : "" %>>Issued</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Shelf</label>
+        <input type="text" class="form-control" name="listing[Shelf]" value="<%= listing.Shelf %>" required>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Quantity</label>
+        <input type="number" min="0" class="form-control" name="listing[Copies]" value="<%= listing.Copies %>" required>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Replace PDF</label>
+        <input type="file" accept="application/pdf" class="form-control" name="pdf">
+      </div>
+
+      <button type="submit" class="btn btn-success w-100">
+        Update Book
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

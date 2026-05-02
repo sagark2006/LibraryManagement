@@ -1,0 +1,187 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-4">
+  <h2 class="fw-bold mb-4">Student Dashboard</h2>
+
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+      <h5 class="fw-bold mb-3">Student Details</h5>
+      <div class="row">
+        <div class="col-md-4"><strong>Username:</strong> <%= student.username %></div>
+        <div class="col-md-4"><strong>Email:</strong> <%= student.email %></div>
+        <div class="col-md-4"><strong>Department:</strong> <%= student.department %></div>
+        <div class="col-md-4"><strong>Roll:</strong> <%= student.rollNo %></div>
+        <div class="col-md-4"><strong>ID No:</strong> <%= student.idNo %></div>
+        <div class="col-md-4"><strong>Mobile:</strong> <%= student.mobileNumber %></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-3">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-body">
+          <h6 class="text-muted">📚 Total Books</h6>
+          <h3 class="fw-bold"><%= totalBooks %></h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-body">
+          <h6 class="text-muted">📖 My Issued Books</h6>
+          <h3 class="fw-bold"><%= issuedCount %></h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-body">
+          <h6 class="text-muted">⏰ Due</h6>
+          <h3 class="fw-bold"><%= dueBooksCount %></h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-body">
+          <h6 class="text-muted">Fine</h6>
+          <h3 class="fw-bold text-danger">₹<%= totalFine %></h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-1">
+    <div class="col-md-3">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-body">
+          <h6 class="text-muted">🔥 Reading Streak</h6>
+          <h3 class="fw-bold"><%= streak %> days</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-body">
+          <h6 class="text-muted">⭐ Points</h6>
+          <h3 class="fw-bold"><%= points %></h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-body">
+          <h6 class="text-muted">🏅 Level</h6>
+          <h3 class="fw-bold"><%= level %></h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-body">
+          <h6 class="text-muted">🏆 Rank</h6>
+          <h3 class="fw-bold"><%= rank || "-" %></h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm mt-4">
+    <div class="card-body">
+      <h5 class="fw-bold">Personal Analytics</h5>
+      <p class="mb-1">Total books read: <strong><%= totalRead %></strong></p>
+      <p class="mb-1">Favorite category: <strong><%= favoriteCategory %></strong></p>
+      <p class="mb-1">Monthly reading count: <strong><%= myMonthlyCount %></strong></p>
+      <p class="mb-0 text-primary">You read <%= myMonthlyCount %> books this month — better than <%= betterThan %>% students.</p>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm mt-4">
+    <div class="card-body">
+      <h5 class="fw-bold mb-3">Monthly Challenges</h5>
+      <% if (!challenges.length) { %>
+        <p class="text-muted mb-0">No active challenges.</p>
+      <% } %>
+      <% challenges.forEach(ch => { 
+          const prog = challengeProgress.find(p => String(p.challenge?._id) === String(ch._id));
+      %>
+        <div class="mb-2">
+          <strong><%= ch.title %></strong>
+          <div><small><%= ch.description %></small></div>
+          <div>Progress: <%= prog?.progressCount || 0 %>/<%= ch.targetCount %> <% if (prog?.completed) { %><span class="badge text-bg-success">Completed</span><% } %></div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-3">
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h5 class="fw-bold">Books Issued per Department</h5>
+          <canvas id="deptChart"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h5 class="fw-bold">Most Issued Books</h5>
+          <canvas id="bookChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm mt-4">
+    <div class="card-body">
+      <h5 class="fw-bold mb-3">Leaderboard (Top 10)</h5>
+      <div class="table-responsive">
+        <table class="table table-striped mb-0">
+          <thead>
+            <tr><th>#</th><th>Username</th><th>Points</th><th>Reading Minutes</th><th>Books Issued</th></tr>
+          </thead>
+          <tbody>
+            <% top10.forEach((row, index) => { %>
+              <tr>
+                <td><%= index + 1 %></td>
+                <td><%= row.username %></td>
+                <td><%= row.totalPoints %></td>
+                <td><%= row.readingMinutes %></td>
+                <td><%= row.booksIssued %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <a href="/listings" class="btn btn-primary">Browse Books</a>
+    <a href="/my-books" class="btn btn-outline-primary ms-2">My Books</a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const deptData = <%- JSON.stringify(deptChart || []) %>;
+  const bookData = <%- JSON.stringify(bookChart || []) %>;
+
+  new Chart(document.getElementById("deptChart"), {
+    type: "bar",
+    data: {
+      labels: deptData.map(item => item._id || "N/A"),
+      datasets: [{ label: "Books Issued", data: deptData.map(item => item.total), backgroundColor: "#0d6efd" }]
+    }
+  });
+
+  new Chart(document.getElementById("bookChart"), {
+    type: "bar",
+    data: {
+      labels: bookData.map(item => item.title),
+      datasets: [{ label: "Issues", data: bookData.map(item => item.total), backgroundColor: "#198754" }]
+    }
+  });
+</script>

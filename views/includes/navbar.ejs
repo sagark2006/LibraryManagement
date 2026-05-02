@@ -1,0 +1,96 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+    
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold text-primary" href="/">
+      MMIT Library
+    </a>
+
+    <!-- Toggle Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Links -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      
+      <!-- Left Menu -->
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item">
+          <a class="nav-link active fw-semibold" href="/">Home</a>
+        </li>
+        <% if (currentUser) { %>
+          <% if (currentUser.role === "student") { %>
+            <li class="nav-item">
+              <a class="nav-link fw-semibold" href="/dashboard">Dashboard</a>
+            </li>
+          <% } %>
+          <li class="nav-item">
+            <a class="nav-link fw-semibold" href="/listings">Books</a>
+          </li>
+          <% if (currentUser.role === "student") { %>
+            <li class="nav-item">
+              <a class="nav-link fw-semibold" href="/my-books">My Books</a>
+            </li>
+          <% } %>
+          <% if (currentUser.role === "admin") { %>
+            <li class="nav-item">
+              <a class="nav-link fw-semibold" href="/admin">Admin</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link fw-semibold" href="/admin/requests">Requests</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link fw-semibold" href="/admin/issued">Issued</a>
+            </li>
+          <% } %>
+        <% } %>
+        <% if (currentUser) { %>
+          <li class="nav-item">
+            <a class="nav-link fw-semibold" href="/profile">Profile</a>
+          </li>
+        <% } %>
+
+        <% if (!currentUser) { %>
+          <li class="nav-item ms-2">
+            <a href="/signup" class="btn btn-outline-primary px-3">Sign Up</a>
+          </li>
+          <li class="nav-item ms-2">
+            <a href="/login" class="btn btn-primary px-4">Login</a>
+          </li>
+        <% } else { %>
+          <li class="nav-item ms-3">
+            <span class="nav-link fw-semibold">
+              <i class="bi bi-person-circle"></i> <%= currentUser.username %> (<%= currentUser.role %>)
+            </span>
+          </li>
+          <li class="nav-item ms-2">
+            <form action="/logout" method="POST" class="d-inline">
+              <button type="submit" class="btn btn-danger px-3">Sign Out</button>
+            </form>
+          </li>
+        <% } %>
+        <li class="nav-item ms-2">
+          <button type="button" id="themeToggle" class="btn btn-outline-secondary px-3">🌙</button>
+        </li>
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+<script>
+  (function () {
+    const themeToggle = document.getElementById("themeToggle");
+    const currentTheme = document.documentElement.getAttribute("data-bs-theme") || "light";
+    themeToggle.textContent = currentTheme === "dark" ? "☀️" : "🌙";
+
+    themeToggle.addEventListener("click", function () {
+      const now = document.documentElement.getAttribute("data-bs-theme") || "light";
+      const next = now === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-bs-theme", next);
+      localStorage.setItem("theme", next);
+      themeToggle.textContent = next === "dark" ? "☀️" : "🌙";
+    });
+  })();
+</script>

@@ -1,0 +1,72 @@
+<% layout("/layouts/boilerplate") -%>
+
+<div class="container mt-5">
+
+  <!-- Heading -->
+  <h2 class="text-center fw-bold mb-5">All Library Books</h2>
+  <div class="text-end mb-3">
+    <a href="/surprise" class="btn btn-dark">🎲 Surprise Me</a>
+  </div>
+
+  <form class="row g-3 mb-4" method="GET" action="/listings">
+    <div class="col-md-6">
+      <input
+        type="text"
+        class="form-control"
+        name="search"
+        placeholder="Search by title or author"
+        autocomplete="off"
+        value="<%= search || '' %>"
+      >
+    </div>
+    <div class="col-md-4">
+      <select class="form-select" name="category">
+        <option value="">All Categories</option>
+        <% categories.forEach(cat => { %>
+          <option value="<%= cat %>" <%= category === cat ? "selected" : "" %>><%= cat %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-md-2 d-grid">
+      <button class="btn btn-primary">Apply</button>
+    </div>
+  </form>
+
+  <!-- Cards Grid -->
+  <div class="row g-4">
+
+    <% allListings.forEach(listing => { %>
+
+      <div class="col-md-4">
+
+        <div class="card h-100 shadow-sm border-0">
+
+          <div class="card-body">
+
+            <h5 class="card-title fw-bold text-primary">
+              <%= listing.title %>
+            </h5>
+
+            <p class="card-text text-muted">
+              <%= listing.description.substring(0, 80) %>...
+            </p>
+
+            <p class="mb-1"><strong>Author:</strong> <%= listing.Author %></p>
+            <p class="mb-1"><strong>Category:</strong> <%= listing.Category %></p>
+            <p class="mb-3"><strong>Status:</strong> <%= listing.Copies > 0 ? "Available" : "Not Available" %></p>
+
+            <a href="/listings/<%= listing._id %>" class="btn btn-outline-primary w-100">
+              View Details
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    <% }) %>
+
+  </div>
+
+</div>

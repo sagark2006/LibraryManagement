@@ -1,0 +1,48 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-4">
+  <h2 class="fw-bold mb-4">Issued Books</h2>
+  <div class="card shadow-sm border-0">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-striped align-middle">
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Book</th>
+              <th>Issue Date</th>
+              <th>Due Date</th>
+              <th>Status</th>
+              <th>Fine</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (issuedBooks.length === 0) { %>
+              <tr><td colspan="7" class="text-center">No issued books found.</td></tr>
+            <% } %>
+            <% issuedBooks.forEach(entry => { %>
+              <tr>
+                <td><%= entry.user?.username || "N/A" %></td>
+                <td><%= entry.book?.title || "N/A" %></td>
+                <td><%= new Date(entry.issueDate).toLocaleDateString() %></td>
+                <td><%= new Date(entry.dueDate).toLocaleDateString() %></td>
+                <td><%= entry.status %></td>
+                <td>₹<%= entry.liveFine %></td>
+                <td>
+                  <% if (entry.status === "return_requested") { %>
+                    <form method="POST" action="/admin/issued/<%= entry._id %>/confirm-return">
+                      <button class="btn btn-sm btn-success">Confirm Return</button>
+                    </form>
+                  <% } else { %>
+                    <span class="badge text-bg-light">Waiting</span>
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

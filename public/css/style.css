@@ -1,0 +1,145 @@
+body  {
+    background-color: rgb(185, 166, 166);
+}
+[data-bs-theme="dark"] body {
+  background-color: #121212;
+  color: #f1f1f1;
+}
+
+[data-bs-theme="dark"] .card {
+  background-color: #1e1e1e;
+  color: #f1f1f1;
+}
+
+[data-bs-theme="dark"] .navbar {
+  background-color: #1b1b1b !important;
+}
+
+[data-bs-theme="dark"] .heading {
+  color: #f8f9fa;
+}
+.navbar-brand {
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #0d6efd !important;
+  transform: translateY(-2px);
+}
+
+/* ------main heading styles------ */
+.heading {
+  font-size: 2.8rem;
+  font-weight: 700;
+  justify-content: center;
+  text-align: center;
+  margin: 60px auto 30px;   /* auto = center */
+  color: #1a1a1a;
+  letter-spacing: 1px;
+  position: relative;
+  width: fit-content;       /* 🔥 important */
+}
+
+/* underline */
+.heading::after {
+  content: "";
+  width: 60%;
+  height: 4px;
+  background: linear-gradient(90deg, #0d6efd, #6610f2);
+  display: block;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* ------------ Home Page Styles ------------ */
+
+/* 🔥 Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 🎯 Carousel text animation */
+.carousel-item h1 {
+  animation: fadeDown 1s ease-in-out;
+}
+
+.carousel-item p {
+  animation: fadeUp 1.2s ease-in-out;
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 💎 Glass effect */
+.glass-box {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  border-radius: 15px;
+}
+
+/* 🚀 Card hover effect */
+.card {
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+}
+
+/* 🔥 Buttons */
+.btn {
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+/* 🌈 Gradient backgrounds */
+.bg-gradient-1 {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.bg-gradient-2 {
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+}
+
+.bg-gradient-3 {
+  background: linear-gradient(135deg, #43e97b, #38f9d7);
+}
+
+/* 🎯 Section spacing */
+.section {
+  padding: 60px 0;
+}
+
+/* 💥 CTA hover glow */
+.cta-box:hover {
+  box-shadow: 0 0 25px rgba(255,255,255,0.4);
+}
+

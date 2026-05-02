@@ -1,0 +1,119 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-5">
+  <div class="card shadow border-0 mb-4">
+    <div class="card-body p-4">
+      <h2 class="fw-bold text-primary mb-3">Admin Dashboard</h2>
+      <p class="text-muted mb-4">Welcome admin. You can manage the MMIT library catalog from here.</p>
+
+      <div class="d-flex flex-wrap gap-3">
+        <a href="/listings/new" class="btn btn-primary">Add New Book</a>
+        <a href="/listings" class="btn btn-outline-primary">View All Books</a>
+        <a href="/admin/requests" class="btn btn-outline-success">Manage Requests</a>
+        <a href="/admin/issued" class="btn btn-outline-dark">Issued Books</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <h5>Total Books</h5>
+          <h3 class="fw-bold text-primary"><%= totalBooks %></h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <h5>Pending Requests</h5>
+          <h3 class="fw-bold text-warning"><%= pendingRequests %></h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <h5>Active Issued</h5>
+          <h3 class="fw-bold text-success"><%= activeIssued %></h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-3">
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h5 class="fw-bold">Books Issued per Department</h5>
+          <canvas id="deptChart"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h5 class="fw-bold">Most Issued Books</h5>
+          <canvas id="bookChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm mt-4">
+    <div class="card-body">
+      <h5 class="fw-bold mb-3">All Student Details</h5>
+      <div class="table-responsive">
+        <table class="table table-striped align-middle">
+          <thead>
+            <tr>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Department</th>
+              <th>Roll</th>
+              <th>ID</th>
+              <th>Mobile</th>
+              <th>Parent Mobile</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% students.forEach(student => { %>
+              <tr>
+                <td><%= student.username %></td>
+                <td><%= student.email %></td>
+                <td><%= student.department %></td>
+                <td><%= student.rollNo %></td>
+                <td><%= student.idNo %></td>
+                <td><%= student.mobileNumber %></td>
+                <td><%= student.parentMobileNumber %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const deptData = <%- JSON.stringify(deptChart || []) %>;
+  const bookData = <%- JSON.stringify(bookChart || []) %>;
+
+  new Chart(document.getElementById("deptChart"), {
+    type: "bar",
+    data: {
+      labels: deptData.map(item => item._id || "N/A"),
+      datasets: [{ label: "Books Issued", data: deptData.map(item => item.total), backgroundColor: "#0d6efd" }]
+    }
+  });
+
+  new Chart(document.getElementById("bookChart"), {
+    type: "bar",
+    data: {
+      labels: bookData.map(item => item.title),
+      datasets: [{ label: "Issues", data: bookData.map(item => item.total), backgroundColor: "#198754" }]
+    }
+  });
+</script>

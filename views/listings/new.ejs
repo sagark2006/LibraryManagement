@@ -1,0 +1,64 @@
+<% layout("/layouts/boilerplate") -%>
+
+<div class="container mt-5" style="max-width: 600px;">
+
+  <div class="card shadow border-0 p-4">
+
+    <h3 class="mb-4 text-center fw-bold">Add New Book</h3>
+
+    <form method="POST" action="/listings" enctype="multipart/form-data">
+
+      <div class="mb-3">
+        <label class="form-label">Book Title</label>
+        <input type="text" class="form-control" name="listing[title]" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" name="listing[description]" rows="3" required></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Author</label>
+        <input type="text" class="form-control" name="listing[Author]" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Category</label>
+        <input type="text" class="form-control" name="listing[Category]" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Availability</label>
+        <select class="form-select" name="listing[Availability]" required>
+          <option value="">Select Status</option>
+          <option value="Available">Available</option>
+          <option value="Limited">Limited</option>
+          <option value="Issued">Issued</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Shelf</label>
+        <input type="text" class="form-control" name="listing[Shelf]" placeholder="Example: A1" required>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Quantity</label>
+        <input type="number" min="0" class="form-control" name="listing[Copies]" required>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Book PDF</label>
+        <input type="file" accept="application/pdf" class="form-control" name="pdf">
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">
+        Add Book
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

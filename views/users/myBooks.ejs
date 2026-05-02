@@ -1,0 +1,79 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-4">
+  <h2 class="fw-bold mb-4">My Books</h2>
+
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <h5 class="mb-3">Issued Books</h5>
+      <div class="table-responsive">
+        <table class="table table-striped align-middle">
+          <thead>
+            <tr>
+              <th>Book</th>
+              <th>Issue Date</th>
+              <th>Due Date</th>
+              <th>Status</th>
+              <th>Fine</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (issuedBooks.length === 0) { %>
+              <tr><td colspan="6" class="text-center">No issued books yet.</td></tr>
+            <% } %>
+            <% issuedBooks.forEach(entry => { %>
+              <tr>
+                <td><%= entry.book?.title || "N/A" %></td>
+                <td><%= new Date(entry.issueDate).toLocaleDateString() %></td>
+                <td><%= new Date(entry.dueDate).toLocaleDateString() %></td>
+                <td><%= entry.status %></td>
+                <td>₹<%= entry.liveFine || entry.fine || 0 %></td>
+                <td>
+                  <% if (entry.status === "issued") { %>
+                    <form method="POST" action="/my-books/<%= entry._id %>/return">
+                      <button class="btn btn-sm btn-warning">Return Book</button>
+                    </form>
+                  <% } else if (entry.status === "return_requested") { %>
+                    <span class="badge text-bg-info">Return Requested</span>
+                  <% } else { %>
+                    <span class="badge text-bg-success">Returned</span>
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-body">
+      <h5 class="mb-3">Book Requests</h5>
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Book</th>
+              <th>Requested On</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (requests.length === 0) { %>
+              <tr><td colspan="3" class="text-center">No requests yet.</td></tr>
+            <% } %>
+            <% requests.forEach(request => { %>
+              <tr>
+                <td><%= request.book?.title || "N/A" %></td>
+                <td><%= new Date(request.createdAt).toLocaleDateString() %></td>
+                <td><%= request.status %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

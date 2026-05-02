@@ -1,0 +1,21 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-4" style="max-width: 650px;">
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+      <h3 class="fw-bold mb-3">Profile</h3>
+      <% if (currentUser.role === "admin") { %>
+        <p class="mb-2"><strong>Username:</strong> <%= currentUser.username %></p>
+        <p class="mb-0"><strong>Role:</strong> <%= currentUser.role %></p>
+      <% } else { %>
+        <p class="mb-2"><strong>Username:</strong> <%= profileUser.username %></p>
+        <p class="mb-2"><strong>Email:</strong> <%= profileUser.email %></p>
+        <p class="mb-2"><strong>Department:</strong> <%= profileUser.department %></p>
+        <p class="mb-2"><strong>Roll No:</strong> <%= profileUser.rollNo %></p>
+        <p class="mb-2"><strong>ID No:</strong> <%= profileUser.idNo %></p>
+        <p class="mb-2"><strong>Mobile:</strong> <%= profileUser.mobileNumber %></p>
+        <p class="mb-0"><strong>Parent Mobile:</strong> <%= profileUser.parentMobileNumber %></p>
+      <% } %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row justify-content-center mt-4">
+  <div class="col-md-8 col-lg-7">
+    <div class="card p-4 shadow-sm">
+      <h2 class="mb-4 text-center">Sign Up</h2>
+      <form action="/signup" method="POST">
+        <div class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <input id="username" name="username" type="text" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input id="email" name="email" type="email" class="form-control" placeholder="username.24@mmit.edu.in" required />
+          <small class="text-muted">Allowed: .23, .24, .25, .26 @mmit.edu.in</small>
+        </div>
+
+        <div class="mb-3">
+          <label for="department" class="form-label">Department</label>
+          <select id="department" name="department" class="form-select" required>
+            <option value="">Select department</option>
+            <option value="AIDS">AIDS</option>
+            <option value="CS">CS</option>
+            <option value="Mechanical">Mechanical</option>
+            <option value="Civil">Civil</option>
+            <option value="RoAI">RoAI</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="roll_no" class="form-label">Roll Number</label>
+            <input id="roll_no" name="roll_no" type="text" class="form-control" placeholder="SEA22" required />
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="id_no" class="form-label">ID Number</label>
+            <input id="id_no" name="id_no" type="text" class="form-control" minlength="8" maxlength="8" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="mobile_number" class="form-label">Mobile Number</label>
+            <input id="mobile_number" name="mobile_number" type="text" class="form-control" minlength="10" maxlength="10" required />
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="parent_mobile_number" class="form-label">Parent Mobile Number</label>
+            <input id="parent_mobile_number" name="parent_mobile_number" type="text" class="form-control" minlength="10" maxlength="10" required />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input id="password" name="password" type="password" class="form-control" required minlength="6" />
+        </div>
+
+        <div class="alert alert-info py-2">
+          Account Type: <strong>Student</strong>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Create Account</button>
+      </form>
+
+      <p class="mt-3 mb-0 text-center">
+        Already have an account?
+        <a href="/login">Login</a>
+      </p>
+    </div>
+  </div>
+</div>

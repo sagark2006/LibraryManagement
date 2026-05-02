@@ -1,0 +1,47 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-4">
+  <h2 class="fw-bold mb-4">Book Request Approval</h2>
+  <div class="card shadow-sm border-0">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-striped align-middle">
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Book Name</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (requests.length === 0) { %>
+              <tr><td colspan="4" class="text-center">No requests found.</td></tr>
+            <% } %>
+            <% requests.forEach(request => { %>
+              <tr>
+                <td><%= request.user?.username || "N/A" %></td>
+                <td><%= request.book?.title || "N/A" %></td>
+                <td><%= request.status %></td>
+                <td>
+                  <% if (request.status === "pending") { %>
+                    <div class="d-flex gap-2">
+                      <form method="POST" action="/admin/requests/<%= request._id %>/approve">
+                        <button class="btn btn-sm btn-success">Approve</button>
+                      </form>
+                      <form method="POST" action="/admin/requests/<%= request._id %>/reject">
+                        <button class="btn btn-sm btn-danger">Reject</button>
+                      </form>
+                    </div>
+                  <% } else { %>
+                    <span class="badge text-bg-secondary">No Action</span>
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
