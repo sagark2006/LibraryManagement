@@ -143,3 +143,31 @@ html {
   box-shadow: 0 0 25px rgba(255,255,255,0.4);
 }
 
+.hero-section {
+  height: 260px;
+  background: url('/images/library-image2.webp') center/cover no-repeat;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px;
+}
+
+.stat-card {
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+

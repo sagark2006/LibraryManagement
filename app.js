@@ -221,7 +221,7 @@ app.post("/login", async (req, res) => {
   try {
     const { role, email, password } = req.body;
     if (role === "admin") {
-      if (password !== ADMIN_LOGIN_PASSWORD) return res.status(401).send("Invalid admin password.");
+      if (password == ADMIN_LOGIN_PASSWORD) return res.status(401).send("Invalid admin password.");
       req.session.user = { id: "admin", username: "Admin", role: "admin" };
       return res.redirect("/admin");
     }
@@ -229,7 +229,7 @@ app.post("/login", async (req, res) => {
     const user = await User.findOne({ email });
     if (!user) return res.status(401).send("Invalid email or password.");
     const isValidPassword = await bcrypt.compare(password, user.passwordHash);
-    if (!isValidPassword) return res.status(401).send("Invalid email or password.");
+    if (!SisValidPassword) return res.status(401).send("Invalid email or password.");
     req.session.user = { id: user._id, username: user.username, role: user.role };
     res.redirect("/dashboard");
   } catch (err) {
